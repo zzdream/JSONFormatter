@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSON Formatter Panel</title>
+    <link rel="stylesheet" href="./panel.css" />
+  </head>
+  <body>
+    <main class="p-app">
+      <header class="p-toolbar">
+        <div class="p-title" id="panelTitle">JSON Formatter DevTools</div>
+        <div class="p-actions">
+          <button id="expandAllBtn">Expand all</button>
+          <button id="collapseAllBtn">Collapse all</button>
+          <button id="copyJsonBtn">Copy JSON</button>
+          <button id="exportJsonBtn">Export JSON</button>
+          <button id="toggleThemeBtn">Toggle theme</button>
+          <button id="setBaselineBtn">Set baseline</button>
+          <button id="diffBtn">Diff</button>
+          <button id="clearBtn">Clear</button>
+        </div>
+      </header>
+
+      <section class="p-layout">
+        <aside class="p-list">
+          <div class="p-list-title" id="listTitle">JSON Requests</div>
+          <div class="p-filters">
+            <input id="searchInput" placeholder="Filter by URL..." />
+            <div class="p-filter-row">
+              <select id="methodFilter">
+                <option value="">Method: all</option>
+                <option value="GET">GET</option>
+                <option value="POST">POST</option>
+                <option value="PUT">PUT</option>
+                <option value="PATCH">PATCH</option>
+                <option value="DELETE">DELETE</option>
+              </select>
+              <select id="statusFilter">
+                <option value="">Status: all</option>
+                <option value="2xx">2xx</option>
+                <option value="4xx">4xx</option>
+                <option value="5xx">5xx</option>
+              </select>
+            </div>
+          </div>
+          <div id="requestList"></div>
+        </aside>
+        <section class="p-view">
+          <div id="emptyState" class="p-empty">Open Network requests. JSON responses will appear here.</div>
+          <div id="errorState" class="p-error"></div>
+          <div id="metaInfo" class="p-meta"></div>
+          <div id="diffInfo" class="p-diff"></div>
+          <div id="jsonTree" class="p-tree"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./panel.js"></script>
+  </body>
+  </html>
